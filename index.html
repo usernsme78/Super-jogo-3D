@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#071426" />
+  <title>SUPER NOVO 3D</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+    <main id="ui">
+      <header><div class="brand">SUPER NOVO <span>3D</span></div><div class="status" id="connection">Modo demonstração</div></header>
+      <section class="panel" id="authPanel">
+        <p class="eyebrow">CONTA ONLINE</p>
+        <h1>Entre no SUPER NOVO 3D</h1>
+        <p class="muted">Crie uma conta ou entre para salvar seu perfil.</p>
+        <label>Nome de jogador <input id="authName" maxlength="14" placeholder="Seu nome"></label>
+        <label>E-mail <input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com"></label>
+        <label>Senha <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres"></label>
+        <button id="signIn" class="primary">Entrar</button>
+        <button id="signUp" class="secondary">Criar conta</button>
+        <p class="tiny" id="authNotice">Use seu próprio e-mail. Nunca compartilhe sua senha.</p>
+      </section>
+      <section class="panel hidden" id="home">
+        <p class="eyebrow">MISSÃO ESPACIAL</p>
+        <h1>Prepare sua equipe.</h1>
+        <p class="muted">Entre em uma sala ou crie uma nova partida.</p>
+        <button id="createRoom" class="primary">Criar sala</button>
+        <div class="joinrow"><input id="roomCode" maxlength="6" placeholder="CÓDIGO DA SALA" autocomplete="off"><button id="joinRoom">Entrar</button></div>
+        <label>Seu nome <input id="playerName" maxlength="14" value="Tripulante"></label>
+        <label>Cor do personagem <select id="playerColor">
+          <option value="#27a8ff">Azul</option><option value="#ff4d4d">Vermelho</option>
+          <option value="#ffd83d">Amarelo</option><option value="#49d17d">Verde</option>
+          <option value="#b78aff">Roxo</option><option value="#ff9d42">Laranja</option>
+          <option value="#f5f5f5">Branco</option><option value="#ff82c5">Rosa</option>
+        </select></label>
+        <p class="tiny" id="notice">Conta conectada. Seu perfil pode ser salvo online.</p>
+        <button id="signOut" class="secondary">Sair da conta</button>
+      </section>
+      <section class="panel hidden" id="lobby">
+        <p class="eyebrow">SALA DE ESPERA</p><h2>Lobby da equipe</h2>
+        <div class="codebox">CÓDIGO: <strong id="activeCode">------</strong><button id="copyCode">Copiar</button></div>
+        <p class="muted">Compartilhe o código com seus amigos.</p>
+        <div id="players"><div class="player">Você está na sala.</div></div>
+        <div class="settings">
+          <label>Velocidade <select id="speed"><option value="1">Normal</option><option value="1.25">Rápida</option><option value="1.5">Muito rápida</option></select></label>
+          <label>Impostores <select id="impostors"><option>1</option><option>2</option><option>3</option></select></label>
+        </div>
+        <button id="startGame" class="primary">Iniciar (prévia local)</button>
+        <button id="leaveRoom" class="secondary">Sair da sala</button>
+      </section>
+      <section class="panel hidden" id="gamePanel">
+        <p class="eyebrow">AMBIENTE DE TESTE</p><h2>Área de treinamento</h2>
+        <p class="muted">Use o controle na tela para movimentar seu personagem.</p>
+        <button id="backLobby" class="secondary">Voltar ao lobby</button>
+      </section>
+      <div id="joystick" class="hidden"><div id="stick"></div></div>
+      <div id="hint" class="hidden">Arraste o controle para andar</div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
